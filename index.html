@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saola Software Solutions | IT consulting, software development and testing</title>
+<meta name="description" content="Saola Software Solutions is a Bengaluru-based IT consulting company. We build, test and automate software for businesses of every size.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23234536'/%3E%3Cpath d='M11 26 L14 6 M21 26 L18 6' stroke='%23E4C27A' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #17211C;
+    --forest: #234536;
+    --forest-deep: #1A3428;
+    --fern: #5E8C61;
+    --mist: #EEF2EE;
+    --paper: #FAFBF9;
+    --brass: #E4C27A;
+    --line: #D3DDD5;
+    --muted: #4C5B53;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --body: "Instrument Sans", system-ui, sans-serif;
+    --wrap: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin: 0; }
+  p { margin: 0; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: var(--brass); color: var(--ink); padding: .5rem 1rem; z-index: 10; }
+
+  /* Header */
+  .site-header { background: var(--forest); color: #fff; }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; gap: 1rem; }
+  .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.2rem; letter-spacing: -0.01em; }
+  .brand svg { flex: none; }
+  .nav ul { list-style: none; display: flex; gap: 2rem; margin: 0; padding: 0; font-size: .975rem; }
+  .nav ul a { text-decoration: none; opacity: .85; }
+  .nav ul a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Hero */
+  .hero { background: var(--forest); color: #fff; position: relative; overflow: hidden; }
+  .hero-inner { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: end; padding-block: 5rem 6rem; }
+  .hero h1 { font-size: clamp(2.6rem, 6.2vw, 5rem); max-width: 13ch; }
+  .hero-lede { margin-top: 1.75rem; font-size: 1.2rem; max-width: 46ch; color: #D9E4DC; }
+  .hero-actions { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+  .btn { display: inline-block; padding: .9rem 1.5rem; border-radius: 6px; font-weight: 600; text-decoration: none; font-size: 1rem; }
+  .btn-primary { background: var(--brass); color: var(--ink); }
+  .btn-primary:hover { background: #EDD196; }
+  .btn-ghost { border: 1.5px solid rgba(255,255,255,.45); color: #fff; }
+  .btn-ghost:hover { border-color: #fff; }
+  .horns { justify-self: end; width: min(100%, 340px); }
+  .horns path { stroke-dasharray: 520; stroke-dashoffset: 520; animation: draw 1.6s cubic-bezier(.6,0,.2,1) .2s forwards; }
+  .horns path + path { animation-delay: .45s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .horns path { animation: none; stroke-dashoffset: 0; } }
+  .hero-note { font-size: .9rem; color: #A9BFB0; margin-top: 1rem; text-align: right; max-width: 30ch; margin-left: auto; }
+
+  /* Sections */
+  section { padding: 6rem 0; }
+  .section-head { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; margin-bottom: 3.5rem; align-items: end; }
+  .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); }
+  .section-head p { color: var(--muted); max-width: 52ch; font-size: 1.1rem; }
+
+  /* Services */
+  .services-list { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 2px solid var(--ink); margin: 0; }
+  .service { padding: 2rem 2rem 2.25rem 0; border-bottom: 1px solid var(--line); }
+  .service:nth-child(even) { padding-left: 2rem; padding-right: 0; border-left: 1px solid var(--line); }
+  .service h3 { font-size: 1.45rem; margin-bottom: .6rem; }
+  .service p { color: var(--muted); max-width: 46ch; }
+  .service ul { margin: 1rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .service li { font-size: .85rem; background: var(--mist); color: var(--forest); padding: .25rem .7rem; border-radius: 999px; }
+
+  /* Process */
+  .process { background: var(--mist); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; counter-reset: step; }
+  .steps li { counter-increment: step; position: relative; padding-top: 4.25rem; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; top: 0; left: 0;
+    font-family: var(--display); font-weight: 700; font-size: 3rem; line-height: 1;
+    color: var(--fern);
+  }
+  .steps li::after { content: ""; position: absolute; top: 1.5rem; left: 3rem; right: -1rem; height: 1px; background: #BBCBBF; }
+  .steps li:last-child::after { display: none; }
+  .steps h3 { font-size: 1.3rem; margin-bottom: .5rem; }
+  .steps p { color: var(--muted); font-size: 1rem; }
+
+  /* Approach */
+  .approach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .approach-grid h2 { font-size: clamp(2rem, 4vw, 3rem); max-width: 14ch; }
+  .approach-grid > div > p { margin-top: 1.5rem; color: var(--muted); max-width: 48ch; font-size: 1.1rem; }
+  .principles { margin: 0; padding: 0; list-style: none; }
+  .principles li { padding: 1.4rem 0; border-top: 1px solid var(--line); }
+  .principles li:last-child { border-bottom: 1px solid var(--line); }
+  .principles strong { display: block; font-family: var(--display); font-size: 1.2rem; font-weight: 600; margin-bottom: .3rem; }
+  .principles span { color: var(--muted); }
+
+  /* Contact */
+  .contact { background: var(--forest-deep); color: #fff; }
+  .contact-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: start; }
+  .contact h2 { font-size: clamp(2.2rem, 5vw, 3.75rem); max-width: 14ch; }
+  .contact-grid > div > p { margin-top: 1.5rem; color: #C9D8CE; max-width: 44ch; font-size: 1.15rem; }
+  .contact .btn { margin-top: 2rem; }
+  .contact dl { margin: 0; display: grid; gap: 1.5rem; }
+  .contact dt { font-size: .9rem; color: var(--brass); margin-bottom: .25rem; }
+  .contact dd { margin: 0; color: #fff; }
+  .contact dd a { text-underline-offset: 4px; }
+  address { font-style: normal; }
+
+  /* Footer */
+  .site-footer { background: var(--ink); color: #A3B2A8; font-size: .9rem; padding: 2.5rem 0; }
+  .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; }
+  .footer-inner p + p { margin-top: .3rem; }
+
+  @media (max-width: 900px) {
+    .hero-inner, .section-head, .approach-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .horns { justify-self: start; width: 180px; order: -1; }
+    .hero-note { display: none; }
+    .steps { grid-template-columns: 1fr 1fr; row-gap: 3rem; }
+    .steps li::after { display: none; }
+  }
+  @media (max-width: 680px) {
+    .nav ul { display: none; }
+    .hero-inner { padding-block: 3rem 4rem; }
+    section { padding: 4.5rem 0; }
+    .services-list { grid-template-columns: 1fr; }
+    .service, .service:nth-child(even) { padding: 1.75rem 0; border-left: 0; }
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Saola Software Solutions, home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 27 L14 5 M21 27 L18 5" stroke="#E4C27A" stroke-width="2.6" stroke-linecap="round"/></svg>
+      Saola Software
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How we work</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <h1>Software that does what your business needs it to.</h1>
+        <p class="hero-lede">Saola Software Solutions is an IT consulting company from Bengaluru. We design, build, test and automate software, and we stay with it after launch.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Talk to us about a project</a>
+          <a class="btn btn-ghost" href="#services">See our services</a>
+        </div>
+      </div>
+      <div>
+        <svg class="horns" viewBox="0 0 300 420" fill="none" aria-hidden="true">
+          <path d="M100 410 L138 10" stroke="#E4C27A" stroke-width="10" stroke-linecap="round"/>
+          <path d="M200 410 L162 10" stroke="#E4C27A" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+        <p class="hero-note">The saola is one of the rarest animals on earth. We named the company after it.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What we do</h2>
+        <p>We take on whole projects or join your team for one part of the work. Either way, you get engineers who care whether the software actually works.</p>
+      </div>
+      <div class="services-list">
+        <article class="service">
+          <h3>Custom software development</h3>
+          <p>Web applications, internal tools and integrations built around how your teams really work, not around a template.</p>
+          <ul><li>Web apps</li><li>APIs</li><li>Integrations</li></ul>
+        </article>
+        <article class="service">
+          <h3>Quality assurance and testing</h3>
+          <p>Test strategy, manual and automated testing, and test automation frameworks that catch problems before your customers do.</p>
+          <ul><li>Test automation</li><li>Regression</li><li>Performance</li></ul>
+        </article>
+        <article class="service">
+          <h3>Business process automation</h3>
+          <p>We map slow, manual workflows and replace them with reliable automated ones, from approvals to document handling.</p>
+          <ul><li>Workflow tools</li><li>BPM</li><li>RPA</li></ul>
+        </article>
+        <article class="service">
+          <h3>Cloud and DevOps</h3>
+          <p>Moving to the cloud, setting up build and release pipelines, and keeping environments stable and affordable.</p>
+          <ul><li>Migration</li><li>CI/CD</li><li>Monitoring</li></ul>
+        </article>
+        <article class="service">
+          <h3>AI and data solutions</h3>
+          <p>Practical use of AI and data: reporting, document processing, assistants and automation that fit your existing systems.</p>
+          <ul><li>AI assistants</li><li>Data pipelines</li><li>Reporting</li></ul>
+        </article>
+        <article class="service">
+          <h3>Technology consulting</h3>
+          <p>Independent advice on architecture, tools and vendors, plus code and system reviews when you need a second opinion.</p>
+          <ul><li>Architecture</li><li>Code review</li><li>Roadmaps</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How a project runs</h2>
+        <p>Every engagement follows the same four stages, scaled to the size of the work.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Understand</h3>
+          <p>We learn your goals, users and constraints, and agree on what success looks like.</p>
+        </li>
+        <li>
+          <h3>Plan and design</h3>
+          <p>You get a clear scope, architecture and timeline before any significant build starts.</p>
+        </li>
+        <li>
+          <h3>Build and test</h3>
+          <p>We deliver in short cycles, with testing built in from the first week, so you see progress early.</p>
+        </li>
+        <li>
+          <h3>Launch and support</h3>
+          <p>We release carefully, hand over documentation and stay available for maintenance and improvements.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap approach-grid">
+      <div>
+        <h2>Small team, careful work</h2>
+        <p>Founded in 2019, Saola works with businesses that want a dependable technology partner rather than a large agency. You talk directly with the people doing the work.</p>
+      </div>
+      <ul class="principles">
+        <li><strong>Quality from the start</strong><span>Our roots are in testing, so we design for reliability instead of fixing it later.</span></li>
+        <li><strong>Plain communication</strong><span>Regular updates in language your whole team understands, with no surprises on cost or schedule.</span></li>
+        <li><strong>Technology that fits</strong><span>We recommend tools for your situation, not the ones we happen to like best.</span></li>
+        <li><strong>Flexible engagement</strong><span>Fixed-scope projects, ongoing support or extra hands for your team.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Tell us what you're working on.</h2>
+        <p>Send a short note about your project or problem. We reply to every enquiry, usually within two working days.</p>
+        <a class="btn btn-primary" href="mailto:vivek13186@gmail.com?subject=Project%20enquiry">Email us</a>
+      </div>
+      <dl>
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:vivek13186@gmail.com">vivek13186@gmail.com</a></dd>
+        </div>
+        <div>
+          <dt>Registered office</dt>
+          <dd><address>#677, 1st Floor, Suite #186, 13th Cross<br>Sector 1, HSR Layout<br>Bengaluru, Karnataka 560102<br>India</address></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p>&copy; <span id="year">2026</span> Saola Software Solutions Private Limited</p>
+      <p>CIN: U72900KA2019PTC122737 &nbsp;|&nbsp; Registration no. 122737</p>
+    </div>
+    <div>
+      <p>#677, 1st Floor, Suite #186, 13th Cross, Sector 1, HSR Layout, Bengaluru 560102</p>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
