@@ -104,6 +104,7 @@
   .product-lede { font-size: 1.35rem; font-weight: 500; margin-top: 1.5rem; max-width: 30ch; line-height: 1.35; }
   .product-main > p:not(.product-sub):not(.product-lede) { color: var(--muted); margin-top: 1rem; max-width: 50ch; }
   .product-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+  .product + .product { margin-top: 2rem; }
   .btn-dark { background: var(--forest); color: #fff; }
   .btn-dark:hover { background: var(--forest-deep); }
   .btn-outline { border: 1.5px solid var(--forest); color: var(--forest); }
@@ -260,7 +261,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Our products</h2>
-        <p>Alongside client projects, we build software of our own. It runs on your servers, so your data stays with you.</p>
+        <p>Alongside client projects, we build software of our own: one to install on your servers, one ready to use in your browser.</p>
       </div>
       <article class="product">
         <div class="product-main">
@@ -285,6 +286,31 @@
             <li>Dashboards and monthly reports</li>
             <li>Your own company name, logo and colours</li>
             <li>Installs on your own servers, works offline, backs up with one command</li>
+          </ul>
+        </div>
+      </article>
+      <article class="product">
+        <div class="product-main">
+          <h3>Whiteboard</h3>
+          <p class="product-sub">Online whiteboard for teams</p>
+          <p class="product-lede">Get the whole team on one board.</p>
+          <p>Plan, draw and decide together on an endless canvas. Everyone's edits and cursors appear as they happen, and timers, voting and follow-along views let you run the meeting right on the board.</p>
+          <div class="product-actions">
+            <a class="btn btn-dark" href="https://whiteboard.saolasoftware.com/login?mode=signup">Start a board for free</a>
+            <a class="btn btn-outline" href="https://whiteboard.saolasoftware.com/">Visit the Whiteboard website</a>
+          </div>
+        </div>
+        <div class="product-side">
+          <h4>Start from a template</h4>
+          <ul class="use-cases">
+            <li>Retrospective</li><li>Kanban board</li><li>Mind map</li><li>User journey</li><li>Flowchart</li><li>SWOT analysis</li>
+          </ul>
+          <h4>What's included</h4>
+          <ul class="checks">
+            <li>Sticky notes, diagrams (including Mermaid), drawing tools, Kanban cards and tables</li>
+            <li>Comments pinned to the board, version history and full-screen presenting</li>
+            <li>Invites with edit or view access, and view-only links that need no account</li>
+            <li>File and video embeds, and export to PNG, JPEG or PDF</li>
           </ul>
         </div>
       </article>
