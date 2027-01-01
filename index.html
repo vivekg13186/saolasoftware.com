@@ -107,17 +107,16 @@
 
   /* Products */
   .products { background: var(--sage); }
-  .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
   .card { background: #fff; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--line); }
-  .shot { position: relative; height: 270px; padding: 2rem 2rem 0; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+  .shot { position: relative; height: 230px; padding: 1.75rem 1.75rem 0; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
   .shot img { width: 100%; border-radius: 10px 10px 0 0; box-shadow: 0 18px 40px rgba(10,30,20,.28); object-fit: cover; object-position: top left; height: 100%; }
   .shot.lwcm { background: #0B3A44; }
-  .shot.whiteboard { background: #234536; }
   .shot.dot3d { background: #E4EAF1; }
   .shot.happydocs { background: #FFC23D; align-items: center; padding: 1.5rem; }
   .shot.happydocs img { width: auto; height: 100%; box-shadow: none; border-radius: 0; object-fit: contain; }
-  .card-body { padding: 1.9rem 2rem 2.1rem; display: flex; flex-direction: column; flex: 1; }
-  .card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .card-body { padding: 1.75rem 1.75rem 2rem; display: flex; flex-direction: column; flex: 1; }
+  .card-top { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; }
   .card h3 { font-size: 1.8rem; }
   .kind { font-size: .88rem; color: var(--fern); font-weight: 600; }
   .card .pitch { margin-top: .9rem; font-size: 1.12rem; font-weight: 500; }
@@ -172,6 +171,7 @@
 
   @media (max-width: 980px) {
     .services-grid { grid-template-columns: 1fr 1fr; }
+    .product-grid { grid-template-columns: 1fr 1fr; }
     .steps { grid-template-columns: 1fr 1fr; }
     .approach-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
   }
@@ -222,7 +222,7 @@
       <ul class="facts">
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Building software since 2019</li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Testing at the heart of everything</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>Four products of our own</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>Three products of our own</li>
       </ul>
     </div>
     <div class="hero-art">
@@ -284,7 +284,7 @@
     <div class="wrap">
       <div class="head">
         <h2>Products we've built</h2>
-        <p>Alongside client work, we make software of our own: one to install on your servers, two that run in your browser, and an Android app on the way.</p>
+        <p>Alongside client work, we make software of our own: one to install on your servers, one that runs in your browser, and an Android app on the way.</p>
       </div>
       <div class="product-grid">
         <article class="card">
@@ -294,15 +294,6 @@
             <p class="pitch">Run every process as a case your whole team can follow.</p>
             <p class="desc">Tasks, documents, deadlines and history on one page. Build templates without code, let rules route the work, and see what's overdue at a glance.</p>
             <div class="card-links"><a href="https://lwcm.saolasoftware.com/">Visit the LWCM website</a><a href="https://lwcm.saolasoftware.com/#demo">Get demo access</a></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="shot whiteboard"><img src="img/whiteboard.webp" width="1087" height="580" alt="A shared Whiteboard with sticky notes, a flowchart and a task list" loading="lazy"></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Whiteboard</h3><span class="kind">Online whiteboard for teams</span></div>
-            <p class="pitch">Get the whole team on one board.</p>
-            <p class="desc">Plan, draw and decide together on an endless canvas, with live cursors, timers, voting and ready-made templates.</p>
-            <div class="card-links"><a href="https://whiteboard.saolasoftware.com/login?mode=signup">Start a board for free</a><a href="https://whiteboard.saolasoftware.com/">Visit the website</a></div>
           </div>
         </article>
         <article class="card">
